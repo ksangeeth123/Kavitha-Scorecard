@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Cricket Scorecard</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div class="dashboard-title">
+                <h1>Cricket Scorecard Admin</h1>
+                <p>Manage matches, players, and statistics</p>
+            </div>
+            <div class="user-info">
+                <span class="user-name" id="userName">Admin</span>
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Match Management Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Match Information</h2>
+                    <a href="../index.html" target="_blank" class="preview-link">👁️ View Scorecard</a>
+                </div>
+
+                <div id="matchSuccess" class="success-message"></div>
+
+                <form id="matchForm" onsubmit="saveMatch(event)">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label>Team 1</label>
+                            <select id="team1" required>
+                                <option value="">Select Team 1</option>
+                                <optgroup label="Test Nations">
+                                    <option value="India">🇮🇳 India</option>
+                                    <option value="Australia">🇦🇺 Australia</option>
+                                    <option value="England">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</option>
+                                    <option value="Pakistan">🇵🇰 Pakistan</option>
+                                    <option value="South Africa">🇿🇦 South Africa</option>
+                                    <option value="New Zealand">🇳🇿 New Zealand</option>
+                                    <option value="West Indies">🏴 West Indies</option>
+                                    <option value="Sri Lanka">🇱🇰 Sri Lanka</option>
+                                    <option value="Bangladesh">🇧🇩 Bangladesh</option>
+                                    <option value="Zimbabwe">🇿🇼 Zimbabwe</option>
+                                    <option value="Afghanistan">🇦🇫 Afghanistan</option>
+                                    <option value="Ireland">🇮🇪 Ireland</option>
+                                </optgroup>
+                                <optgroup label="Associate Members">
+                                    <option value="Nepal">🇳🇵 Nepal</option>
+                                    <option value="UAE">🇦🇪 UAE</option>
+                                    <option value="Scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland</option>
+                                    <option value="Netherlands">🇳🇱 Netherlands</option>
+                                    <option value="Oman">🇴🇲 Oman</option>
+                                    <option value="USA">🇺🇸 USA</option>
+                                    <option value="Canada">🇨🇦 Canada</option>
+                                    <option value="Hong Kong">🇭🇰 Hong Kong</option>
+                                    <option value="Kenya">🇰🇪 Kenya</option>
+                                    <option value="Namibia">🇳🇦 Namibia</option>
+                                    <option value="Papua New Guinea">🇵🇬 Papua New Guinea</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label>Team 2</label>
+                            <select id="team2" required>
+                                <option value="">Select Team 2</option>
+                                <optgroup label="Test Nations">
+                                    <option value="India">🇮🇳 India</option>
+                                    <option value="Australia">🇦🇺 Australia</option>
+                                    <option value="England">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</option>
+                                    <option value="Pakistan">🇵🇰 Pakistan</option>
+                                    <option value="South Africa">🇿🇦 South Africa</option>
+                                    <option value="New Zealand">🇳🇿 New Zealand</option>
+                                    <option value="West Indies">🏴 West Indies</option>
+                                    <option value="Sri Lanka">🇱🇰 Sri Lanka</option>
+                                    <option value="Bangladesh">🇧🇩 Bangladesh</option>
+                                    <option value="Zimbabwe">🇿🇼 Zimbabwe</option>
+                                    <option value="Afghanistan">🇦🇫 Afghanistan</option>
+                                    <option value="Ireland">🇮🇪 Ireland</option>
+                                </optgroup>
+                                <optgroup label="Associate Members">
+                                    <option value="Nepal">🇳🇵 Nepal</option>
+                                    <option value="UAE">🇦🇪 UAE</option>
+                                    <option value="Scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland</option>
+                                    <option value="Netherlands">🇳🇱 Netherlands</option>
+                                    <option value="Oman">🇴🇲 Oman</option>
+                                    <option value="USA">🇺🇸 USA</option>
+                                    <option value="Canada">🇨🇦 Canada</option>
+                                    <option value="Hong Kong">🇭🇰 Hong Kong</option>
+                                    <option value="Kenya">🇰🇪 Kenya</option>
+                                    <option value="Namibia">🇳🇦 Namibia</option>
+                                    <option value="Papua New Guinea">🇵🇬 Papua New Guinea</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label>Venue</label>
+                            <input type="text" id="venue" required>
+                        </div>
+                        <div class="form-field">
+                            <label>Match Date</label>
+                            <input type="date" id="matchDate" required>
+                        </div>
+                        <div class="form-field">
+                            <label>Match Type</label>
+                            <select id="matchType">
+                                <option value="T20">T20</option>
+                                <option value="ODI">ODI</option>
+                                <option value="Test">Test</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label>Match Status</label>
+                            <select id="matchStatus">
+                                <option value="upcoming">Upcoming</option>
+                                <option value="live">Live</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label>Team 1 Score</label>
+                            <input type="number" id="team1Score" min="0" value="0">
+                        </div>
+                        <div class="form-field">
+                            <label>Team 1 Wickets</label>
+                            <input type="number" id="team1Wickets" min="0" max="10" value="0">
+                        </div>
+                        <div class="form-field">
+                            <label>Team 1 Overs</label>
+                            <input type="number" id="team1Overs" min="0" step="0.1" value="0">
+                        </div>
+                        <div class="form-field">
+                            <label>Team 2 Score</label>
+                            <input type="number" id="team2Score" min="0" value="0">
+                        </div>
+                        <div class="form-field">
+                            <label>Team 2 Wickets</label>
+                            <input type="number" id="team2Wickets" min="0" max="10" value="0">
+                        </div>
+                        <div class="form-field">
+                            <label>Team 2 Overs</label>
+                            <input type="number" id="team2Overs" min="0" step="0.1" value="0">
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="matchId">
+                    <button type="submit" class="btn btn-primary">Save Match</button>
+                </form>
+            </div>
+
+            <!-- Batsman Management Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Batsman Statistics</h2>
+                    <button class="btn btn-primary" onclick="showBatsmanForm()">+ Add Batsman</button>
+                </div>
+
+                <div id="batsmanSuccess" class="success-message"></div>
+
+                <div id="batsmanFormContainer" style="display: none;">
+                    <form id="batsmanForm" onsubmit="saveBatsman(event)">
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Team</label>
+                                <select id="batsmanTeam" required>
+                                    <option value="">Select Team</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Batsman Name</label>
+                                <input type="text" id="batsmanName" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Runs</label>
+                                <input type="number" id="batsmanRuns" min="0" value="0">
+                            </div>
+                            <div class="form-field">
+                                <label>Balls</label>
+                                <input type="number" id="batsmanBalls" min="0" value="0">
+                            </div>
+                            <div class="form-field">
+                                <label>Fours</label>
+                                <input type="number" id="batsmanFours" min="0" value="0">
+                            </div>
+                            <div class="form-field">
+                                <label>Sixes</label>
+                                <input type="number" id="batsmanSixes" min="0" value="0">
+                            </div>
+                            <div class="form-field">
+                                <label>Batting Position</label>
+                                <input type="number" id="batsmanPosition" min="1" max="11" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Out?</label>
+                                <select id="batsmanOut">
+                                    <option value="0">Not Out</option>
+                                    <option value="1">Out</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Dismissal Type</label>
+                                <input type="text" id="dismissalType" placeholder="e.g., caught, bowled">
+                            </div>
+                            <div class="form-field">
+                                <label>Bowler Name</label>
+                                <input type="text" id="dismissalBowler">
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="batsmanId">
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-success">Save Batsman</button>
+                            <button type="button" class="btn btn-danger" onclick="cancelBatsmanForm()">Cancel</button>
+                        </div>
+                    </form>
+                    <hr style="margin: 20px 0; border: 1px solid #e0e0e0;">
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Team</th>
+                            <th>Name</th>
+                            <th>Runs</th>
+                            <th>Balls</th>
+                            <th>4s</th>
+                            <th>6s</th>
+                            <th>SR</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="batsmanTableBody">
+                        <tr>
+                            <td colspan="8" style="text-align: center;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Bowler Management Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Bowler Statistics</h2>
+                    <button class="btn btn-primary" onclick="showBowlerForm()">+ Add Bowler</button>
+                </div>
+
+                <div id="bowlerSuccess" class="success-message"></div>
+
+                <div id="bowlerFormContainer" style="display: none;">
+                    <form id="bowlerForm" onsubmit="saveBowler(event)">
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Team</label>
+                                <select id="bowlerTeam" required>
+                                    <option value="">Select Team</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Bowler Name</label>
+                                <input type="text" id="bowlerName" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Overs</label>
+                                <input type="number" id="bowlerOvers" min="0" step="0.1" value="0">
+                            </div>
+                            <div class="form-field">
+                                <label>Maidens</label>
+                                <input type="number" id="bowlerMaidens" min="0" value="0">
+                            </div>
+                            <div class="form-field">
+                                <label>Runs Conceded</label>
+                                <input type="number" id="bowlerRuns" min="0" value="0">
+                            </div>
+                            <div class="form-field">
+                                <label>Wickets</label>
+                                <input type="number" id="bowlerWickets" min="0" value="0">
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="bowlerId">
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-success">Save Bowler</button>
+                            <button type="button" class="btn btn-danger" onclick="cancelBowlerForm()">Cancel</button>
+                        </div>
+                    </form>
+                    <hr style="margin: 20px 0; border: 1px solid #e0e0e0;">
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Team</th>
+                            <th>Name</th>
+                            <th>Overs</th>
+                            <th>Maidens</th>
+                            <th>Runs</th>
+                            <th>Wickets</th>
+                            <th>ER</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bowlerTableBody">
+                        <tr>
+                            <td colspan="8" style="text-align: center;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Fall of Wickets Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Fall of Wickets</h2>
+                    <button class="btn btn-primary" onclick="showFOWForm()">+ Add Wicket</button>
+                </div>
+
+                <div id="fowSuccess" class="success-message"></div>
+
+                <div id="fowFormContainer" style="display: none;">
+                    <form id="fowForm" onsubmit="saveFOW(event)">
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Team</label>
+                                <select id="fowTeam" required>
+                                    <option value="">Select Team</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Batsman Name</label>
+                                <input type="text" id="fowBatsman" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Runs at Fall</label>
+                                <input type="number" id="fowRuns" min="0" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Overs at Fall</label>
+                                <input type="number" id="fowOvers" min="0" step="0.1" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Wicket Number</label>
+                                <input type="number" id="fowNumber" min="1" max="10" required>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="fowId">
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-success">Save Wicket</button>
+                            <button type="button" class="btn btn-danger" onclick="cancelFOWForm()">Cancel</button>
+                        </div>
+                    </form>
+                    <hr style="margin: 20px 0; border: 1px solid #e0e0e0;">
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Team</th>
+                            <th>Wicket #</th>
+                            <th>Batsman</th>
+                            <th>Runs</th>
+                            <th>Overs</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fowTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

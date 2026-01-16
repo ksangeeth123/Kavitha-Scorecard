@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Cricket Scorecard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="#fff" stroke-width="2"/>
+                    <path d="M20 8 L20 32 M12 20 L28 20" stroke="#fff" stroke-width="2"/>
+                </svg>
+                <h1>Cricket Scorecard</h1>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <a href="admin/login.html" class="admin-link" style="color: #fff; text-decoration: none; padding: 8px 16px; background: rgba(255, 255, 255, 0.1); border-radius: 8px; font-weight: 500; transition: all 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align: middle; margin-right: 6px;">
+                        <path d="M8 8C9.66 8 11 6.66 11 5C11 3.34 9.66 2 8 2C6.34 2 5 3.34 5 5C5 6.66 6.34 8 8 8ZM8 9.5C5.67 9.5 1 10.67 1 13V14H15V13C15 10.67 10.33 9.5 8 9.5Z" fill="currentColor"/>
+                    </svg>
+                    Admin Panel
+                </a>
+                <div class="live-indicator">
+                    <span class="pulse"></span>
+                    <span id="matchStatus">LIVE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Match Info Card -->
+        <div class="match-info-card" id="matchInfo">
+            <div class="match-header">
+                <div class="match-type" id="matchType">ODI</div>
+                <div class="venue" id="venue">Loading...</div>
+            </div>
+            
+            <div class="teams-container">
+                <div class="team" id="team1Info">
+                    <div class="team-name" id="team1Name">Team 1</div>
+                    <div class="team-score">
+                        <span class="score" id="team1Score">0/0</span>
+                        <span class="overs" id="team1Overs">(0.0 ov)</span>
+                    </div>
+                </div>
+                
+                <div class="vs-divider">VS</div>
+                
+                <div class="team" id="team2Info">
+                    <div class="team-name" id="team2Name">Team 2</div>
+                    <div class="team-score">
+                        <span class="score" id="team2Score">0/0</span>
+                        <span class="overs" id="team2Overs">(0.0 ov)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('batting')">Batting</button>
+            <button class="tab" onclick="showTab('bowling')">Bowling</button>
+            <button class="tab" onclick="showTab('fow')">Fall of Wickets</button>
+        </div>
+
+        <!-- Batting Tab -->
+        <div id="battingTab" class="tab-content active">
+            <div class="stats-card">
+                <h2>Batting Statistics</h2>
+                <div class="team-selector">
+                    <button class="team-btn active" id="battingTeam1Btn" onclick="showBattingTeam('team1')">
+                        <span id="battingTeam1Name">Team 1</span>
+                    </button>
+                    <button class="team-btn" id="battingTeam2Btn" onclick="showBattingTeam('team2')">
+                        <span id="battingTeam2Name">Team 2</span>
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Batsman</th>
+                                <th>R</th>
+                                <th>B</th>
+                                <th>4s</th>
+                                <th>6s</th>
+                                <th>SR</th>
+                            </tr>
+                        </thead>
+                        <tbody id="battingTableBody">
+                            <tr>
+                                <td colspan="6" class="loading">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bowling Tab -->
+        <div id="bowlingTab" class="tab-content">
+            <div class="stats-card">
+                <h2>Bowling Statistics</h2>
+                <div class="team-selector">
+                    <button class="team-btn active" id="bowlingTeam1Btn" onclick="showBowlingTeam('team1')">
+                        <span id="bowlingTeam1Name">Team 1</span>
+                    </button>
+                    <button class="team-btn" id="bowlingTeam2Btn" onclick="showBowlingTeam('team2')">
+                        <span id="bowlingTeam2Name">Team 2</span>
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Bowler</th>
+                                <th>O</th>
+                                <th>M</th>
+                                <th>R</th>
+                                <th>W</th>
+                                <th>ER</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bowlingTableBody">
+                            <tr>
+                                <td colspan="6" class="loading">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fall of Wickets Tab -->
+        <div id="fowTab" class="tab-content">
+            <div class="stats-card">
+                <h2>Fall of Wickets</h2>
+                <div class="team-selector">
+                    <button class="team-btn active" id="fowTeam1Btn" onclick="showFOWTeam('team1')">
+                        <span id="fowTeam1Name">Team 1</span>
+                    </button>
+                    <button class="team-btn" id="fowTeam2Btn" onclick="showFOWTeam('team2')">
+                        <span id="fowTeam2Name">Team 2</span>
+                    </button>
+                </div>
+                
+                <div class="fow-container" id="fowContainer">
+                    <div class="loading">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Auto-refreshing every 10 seconds</p>
+            <p class="last-update">Last updated: <span id="lastUpdate">--:--:--</span></p>
+        </footer>
+    </div>
+
+    <script src="js/scorecard.js"></script>
+</body>
+</html>
